@@ -475,7 +475,9 @@
     var availWidth = w - m.left - m.right;
     var maxTicks = Math.floor(availWidth / 45); // ~45px per tick label
     var step = Math.max(1, Math.ceil(points.length / maxTicks));
-    var xTicks = points.filter(function(_, i) { return i % step === 0 || i === points.length - 1; }).map(function(d) { return d.year; });
+    var last = points.length - 1;
+    // Always label the last year, and leave out a label that would touch it
+    var xTicks = points.filter(function(_, i) { return i === last || (i % step === 0 && last - i >= step); }).map(function(d) { return d.year; });
 
     var xAxis = svg.append("g")
       .attr("transform", "translate(0," + (h - m.bottom) + ")")
